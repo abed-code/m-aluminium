@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Content } from "@/content/en";
 import { Logo } from "./logo";
@@ -20,24 +20,62 @@ const subscribeToScroll = (onChange: () => void) => {
   return () => window.removeEventListener("scroll", onChange);
 };
 
-function LanguageToggle({ label, languages }: { label: string; languages: Language[] }) {
-  if (!languages.length) return null;
+function LanguageMenu({ label, languages }: { label: string; languages: Language[] }) {
+  const details = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (!details.current?.contains(event.target as Node))
+        details.current?.removeAttribute("open");
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
+
+  const current = languages.find((language) => language.current);
+  if (!current) return null;
   return (
-    <nav aria-label={label} className="flex border border-white/40 text-sm">
-      {languages.map(({ locale, name, shortName, href, current }) => (
-        <a
-          key={locale}
-          href={href}
-          lang={locale}
-          hrefLang={locale}
-          aria-current={current ? "page" : undefined}
-          className="relative grid h-9 min-w-9 place-items-center px-1 sm:min-w-10 transition-colors hover:bg-white/15 focus-visible:outline-gold aria-[current]:bg-white aria-[current]:font-medium aria-[current]:text-charcoal"
-        >
-          {shortName}
-          <span className="sr-only">{name}</span>
-        </a>
-      ))}
-    </nav>
+    <details
+      ref={details}
+      className="group relative text-sm"
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        event.currentTarget.removeAttribute("open");
+        event.currentTarget.querySelector("summary")?.focus();
+      }}
+      onBlur={(event) => {
+        // Tabbing past the last language closes the list.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))
+          event.currentTarget.removeAttribute("open");
+      }}
+    >
+      <summary className="flex h-10 cursor-pointer list-none items-center gap-1.5 border border-white/40 px-3 transition-colors hover:bg-white/15 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+        <span className="sr-only">
+          {label}: {current.name}
+        </span>
+        <span aria-hidden>{current.shortName}</span>
+        <ChevronDown
+          className="size-4 transition-transform group-open:rotate-180"
+          strokeWidth={1.5}
+          aria-hidden
+        />
+      </summary>
+      <ul className="absolute end-0 top-full mt-2 min-w-36 border border-white/25 bg-charcoal py-1">
+        {languages.map(({ locale, name, href, current }) => (
+          <li key={locale}>
+            <a
+              href={href}
+              lang={locale}
+              hrefLang={locale}
+              aria-current={current ? "page" : undefined}
+              className="block px-4 py-2.5 transition-colors hover:bg-white/15 focus-visible:-outline-offset-2 focus-visible:outline-gold aria-[current]:text-gold"
+            >
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -94,7 +132,7 @@ export function Header({
         }`}
       >
         <a href="#home" className="focus-visible:outline-gold">
-          <Logo className="text-base min-[360px]:text-lg" />
+          <Logo className="h-9 lg:h-11" />
         </a>
         <div className="flex items-center gap-2 lg:gap-8">
           <nav aria-label={content.label} className="hidden gap-9 text-[0.94rem] lg:flex">
@@ -110,7 +148,7 @@ export function Header({
               </a>
             ))}
           </nav>
-          <LanguageToggle label={content.language} languages={languages} />
+          <LanguageMenu label={content.language} languages={languages} />
           <a
             href="#contact"
             className="hidden bg-gold px-6 py-3 text-[0.94rem] font-medium text-charcoal transition-colors hover:bg-white focus-visible:outline-gold lg:block"
@@ -135,7 +173,7 @@ export function Header({
         className="m-0 h-dvh max-h-none w-full max-w-none bg-charcoal text-white open:flex open:flex-col"
       >
         <div className="flex h-20 shrink-0 items-center justify-between px-gutter">
-          <Logo className="text-lg" />
+          <Logo />
           <button
             type="button"
             aria-label={content.closeMenu}

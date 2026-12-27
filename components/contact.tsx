@@ -1,6 +1,6 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
-import { site, telHref, whatsappHref } from "@/config/site";
+import { site, whatsappHref } from "@/config/site";
 import type { Content } from "@/content/en";
 import { localize, type Locale } from "@/lib/i18n";
 import { InstagramIcon, WhatsAppIcon } from "./icons";
@@ -61,21 +61,11 @@ export function Contact({
 
       <div className="mt-16 grid gap-20 md:mt-24 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Logo className="text-2xl" />
+          <Logo className="h-14" />
           <dl className="mt-8 border-b border-charcoal/15">
-            <Detail icon={<Phone strokeWidth={1.5} />} label={contact.phone}>
-              <a href={telHref} dir="ltr" className={link}>
-                {site.phone}
-              </a>
-            </Detail>
             <Detail icon={<WhatsAppIcon />} label={contact.whatsapp}>
               <a href={whatsapp} {...external} dir="ltr" className={link}>
                 +{site.whatsapp}
-              </a>
-            </Detail>
-            <Detail icon={<Mail strokeWidth={1.5} />} label={contact.email}>
-              <a href={`mailto:${site.email}`} dir="ltr" className={link}>
-                {site.email}
               </a>
             </Detail>
             <Detail icon={<MapPin strokeWidth={1.5} />} label={contact.address}>

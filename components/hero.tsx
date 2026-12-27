@@ -3,7 +3,7 @@ import heroImage from "@/assets/hero.jpg";
 import { site } from "@/config/site";
 import type { Content } from "@/content/en";
 import { HeroParallax, HeroVideo } from "./hero-media";
-import { Logo } from "./logo";
+import { StackedLogo } from "./logo";
 
 const enter = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
@@ -11,7 +11,7 @@ export function Hero({ content }: { content: Content["hero"] }) {
   return (
     <section
       id="home"
-      className="hero relative flex h-svh min-h-[36rem] flex-col justify-end overflow-hidden bg-charcoal text-white"
+      className="hero relative flex min-h-svh flex-col justify-end overflow-hidden pt-24 lg:pt-28 bg-charcoal text-white"
     >
       <HeroParallax>
         <Image
@@ -37,17 +37,17 @@ export function Hero({ content }: { content: Content["hero"] }) {
       <div className="relative px-gutter pb-24 sm:pb-16 md:pb-14">
         <h1>
           <span className="hero-in block" style={enter(1)}>
-            <Logo className="text-2xl md:text-3xl" />
+            <StackedLogo className="w-[min(62vw,28svh)] md:w-[min(36svh,26rem)]" />
           </span>
           <span
-            className="hero-in display-type mt-5 block max-w-[11ch] text-[clamp(3rem,min(9vw,17svh),9rem)] md:mt-7"
+            className="hero-in display-type mt-5 block max-w-[11ch] text-[clamp(2.5rem,min(7vw,12.5svh),7rem)] md:mt-9"
             style={enter(1.12)}
           >
             {content.slogan}
           </span>
         </h1>
         <div
-          className="hero-in mt-7 flex flex-col gap-7 md:mt-10 lg:flex-row lg:items-end lg:justify-between"
+          className="hero-in mt-5 flex flex-col gap-5 md:gap-7 md:mt-10 lg:flex-row lg:items-end lg:justify-between"
           style={enter(1.3)}
         >
           <p className="max-w-[30ch] text-lg text-white/90 md:text-xl">

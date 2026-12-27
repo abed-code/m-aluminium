@@ -82,9 +82,7 @@ export const ar: Content = {
   contact: {
     title: "لنبنِ معًا شيئًا استثنائيًا.",
     subtitle: "أخبرنا عن مشروعك واطلب استشارة مجانية.",
-    phone: "الهاتف",
     whatsapp: "واتساب",
-    email: "البريد الإلكتروني",
     address: "الموقع",
     hours: "ساعات العمل",
     whatsappCta: "راسلنا عبر واتساب",

@@ -9,17 +9,16 @@ Single-page site built with Next.js, Tailwind CSS and Motion.
 
 ## Before launch
 
-1. **Business details:** replace the placeholder phone and email in `config/site.ts`, then set `detailsVerified: true`. This also publishes the LocalBusiness data for search engines.
-2. **Photos:** everything in `assets/` and `public/videos` is stock. Replace the portfolio in `data/projects.ts` and the service photos in `data/services.ts`.
-3. **Quote form:** set the variables in `.env.example` in Vercel. Until then the form tells visitors the request wasn't sent and offers WhatsApp instead.
-4. **Logo:** `components/logo.tsx` and `app/icon.svg` hold a placeholder mark.
+1. **Photos:** everything in `assets/` and `public/videos` is stock. Replace the portfolio in `data/projects.ts` and the service photos in `data/services.ts`.
+2. **Quote form:** set the variables in `.env.example` in Vercel. Until then the form tells visitors the request wasn't sent and offers WhatsApp instead.
 
 ## Where things are
 
 | To change | Edit |
 | --- | --- |
-| Phone, WhatsApp, address, social links, hero video | `config/site.ts` |
+| WhatsApp, location, hours, Instagram, hero video | `config/site.ts` |
 | Portfolio | `data/projects.ts` |
+| Logo | `components/logo-paths.ts`, `public/logo.svg`, `public/logo-white.svg`, `app/icon.svg` |
 | Text | `content/en.ts`, `content/ar.ts`, `content/he.ts` |
 | Colours and type | `app/globals.css` |
 

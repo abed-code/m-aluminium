@@ -80,9 +80,7 @@ export const en = {
   contact: {
     title: "Let's Build Something Exceptional.",
     subtitle: "Tell us about your project and request a free consultation.",
-    phone: "Phone",
     whatsapp: "WhatsApp",
-    email: "Email",
     address: "Location",
     hours: "Working hours",
     whatsappCta: "Message us on WhatsApp",

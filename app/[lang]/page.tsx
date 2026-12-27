@@ -18,9 +18,7 @@ import {
   type Locale,
 } from "@/lib/i18n";
 
-/** Only published once the business details in config/site.ts are real. */
 function LocalBusinessData({ locale }: { locale: Locale }) {
-  if (!site.detailsVerified) return null;
   const data = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
@@ -28,9 +26,8 @@ function LocalBusinessData({ locale }: { locale: Locale }) {
     url: site.url,
     image: new URL("/en/opengraph-image.jpg", site.url).href,
     description: getContent(locale).meta.description,
-    telephone: site.phone,
-    email: site.email,
-    address: localize(site.address, locale),
+    logo: new URL("/logo.svg", site.url).href,
+    address: { "@type": "PostalAddress", addressCountry: "IL" },
     openingHours: site.openingHours,
     sameAs: [site.instagram],
   };

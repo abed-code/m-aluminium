@@ -17,7 +17,7 @@ export async function Footer({ content }: { content: Content["footer"] }) {
   return (
     <footer className="bg-charcoal px-gutter pt-16 pb-24 text-white md:pb-12">
       <div className="flex flex-wrap items-center justify-between gap-8">
-        <Logo className="text-2xl" />
+        <Logo className="h-12" />
         <div className="flex gap-2">
           <InstagramLink className={square} />
           <a href="#home" aria-label={content.top} className={square}>

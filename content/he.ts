@@ -82,9 +82,7 @@ export const he: Content = {
   contact: {
     title: "בואו נבנה משהו יוצא דופן.",
     subtitle: "ספרו לנו על הפרויקט ובקשו ייעוץ בחינם.",
-    phone: "טלפון",
     whatsapp: "וואטסאפ",
-    email: "אימייל",
     address: "מיקום",
     hours: "שעות פעילות",
     whatsappCta: "שלחו לנו הודעה בוואטסאפ",

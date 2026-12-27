@@ -1,12 +1,6 @@
 import type { Locale, Localized } from "@/lib/i18n";
 
-/**
- * All business information lives here.
- *
- * PLACEHOLDERS: phone and email are not real. Replace them, then set
- * `detailsVerified` to true. Until then no LocalBusiness structured data is
- * published, so search engines never see made-up details.
- */
+/** All business information lives here. */
 export const site = {
   name: "M-Aluminium",
   url:
@@ -20,11 +14,8 @@ export const site = {
   /** Served at "/". The others are served at "/ar", "/en" and so on. */
   defaultLocale: "he" as Locale,
 
-  detailsVerified: false,
-  phone: "+000 00 000 0000",
   /** International format, digits only. */
   whatsapp: "972526988182",
-  email: "hello@example.com",
   address: {
     en: "Israel",
     ar: "إسرائيل",
@@ -39,6 +30,5 @@ export const site = {
   heroVideo: undefined as string | undefined,
 };
 
-export const telHref = `tel:${site.phone.replace(/[^+\d]/g, "")}`;
 export const whatsappHref = (message: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
