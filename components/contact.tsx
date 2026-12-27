@@ -1,12 +1,13 @@
 import { Clock, MapPin } from "lucide-react";
+import Image from "next/image";
 import type { ReactNode } from "react";
+import aboutImage from "@/assets/about.jpg";
 import { site, whatsappHref } from "@/config/site";
 import type { Content } from "@/content/en";
 import { localize, type Locale } from "@/lib/i18n";
 import { InstagramIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./logo";
 import { Reveal } from "./motion";
-import { QuoteForm } from "./quote-form";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -39,10 +40,10 @@ function Detail({
 }
 
 export function Contact({
-  content: { contact, services },
+  content: contact,
   locale,
 }: {
-  content: Content;
+  content: Content["contact"];
   locale: Locale;
 }) {
   const whatsapp = whatsappHref(contact.whatsappMessage);
@@ -86,12 +87,26 @@ export function Contact({
           <InstagramLink className="mt-6 grid size-12 place-items-center border border-charcoal/25 transition-colors hover:bg-charcoal hover:text-white" />
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <QuoteForm
-            content={contact.form}
-            serviceNames={Object.fromEntries(
-              Object.entries(services.items).map(([id, { title }]) => [id, title]),
-            )}
-          />
+          <Reveal>
+            <Image
+              src={aboutImage}
+              alt={contact.about.imageAlt}
+              placeholder="blur"
+              sizes="(min-width: 64rem) 46vw, 100vw"
+              className="w-full"
+            />
+            <h3 className="display-type mt-8 text-3xl md:text-4xl">
+              {contact.about.title}
+            </h3>
+            {contact.about.text.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="mt-4 max-w-[58ch] text-lg leading-relaxed text-graphite"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </Reveal>
         </div>
       </div>
     </section>

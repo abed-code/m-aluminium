@@ -47,8 +47,7 @@
     color: var(--charcoal);
     font-family: var(--stack-body);
   }
-  button:not(:disabled),
-  select {
+  button:not(:disabled) {
     cursor: pointer;
   }
   :focus-visible {

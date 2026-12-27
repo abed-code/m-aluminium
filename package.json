@@ -10,14 +10,11 @@
     "test": "node --test lib/*.test.ts"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.34",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-hook-form": "^7.94.0",
-    "zod": "^4.6.7"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

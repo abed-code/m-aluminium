@@ -78,8 +78,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             title: localize(project.title, lang),
           }))}
         />
-        <Services content={content.services} />
-        <Contact content={content} locale={lang} />
+        <Services
+          content={content.services}
+          whatsappMessage={content.contact.whatsappMessage}
+        />
+        <Contact content={content.contact} locale={lang} />
         <a
           href={whatsappHref(content.contact.whatsappMessage)}
           target="_blank"

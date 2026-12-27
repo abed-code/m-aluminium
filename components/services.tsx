@@ -3,14 +3,19 @@
 import * as m from "motion/react-m";
 import Image from "next/image";
 import { useState } from "react";
+import { whatsappHref } from "@/config/site";
 import type { Content } from "@/content/en";
-import { serviceImages } from "@/data/services";
-import { serviceIds, type ServiceId } from "@/lib/quote-schema";
+import { serviceIds, serviceImages, type ServiceId } from "@/data/services";
 import { ServiceIcon } from "./icons";
 import { Reveal } from "./motion";
-import { selectService } from "./quote-form";
 
-export function Services({ content }: { content: Content["services"] }) {
+export function Services({
+  content,
+  whatsappMessage,
+}: {
+  content: Content["services"];
+  whatsappMessage: string;
+}) {
   const [active, setActive] = useState<ServiceId>("windows");
 
   return (
@@ -90,8 +95,9 @@ export function Services({ content }: { content: Content["services"] }) {
                           {text}
                         </p>
                         <a
-                          href="#contact"
-                          onClick={() => selectService(id)}
+                          href={whatsappHref(`${whatsappMessage}\n${title}`)}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           aria-label={`${content.cta}: ${title}`}
                           className="mt-5 inline-block border-b border-gold py-1.5 font-medium text-gold transition-colors hover:border-white hover:text-white"
                         >

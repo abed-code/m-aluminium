@@ -83,31 +83,14 @@ export const en = {
     whatsappCta: "Message us on WhatsApp",
     whatsappMessage:
       "Hello M-Aluminium, I would like to get a quote for my project.",
-    form: {
-      name: "Full name",
-      phone: "Phone number",
-      email: "Email address (optional)",
-      service: "Service interested in",
-      servicePlaceholder: "Choose a service",
-      message: "Project description",
-      messageHint: "Type of property, rough sizes and location all help.",
-      submit: "Request a Free Quote",
-      sending: "Sending your request",
-      successTitle: "Your request has been sent.",
-      successText: "We'll use the details you gave us to get back to you.",
-      again: "Send another request",
-      errors: {
-        name: "Enter your full name.",
-        phone: "Enter a phone number with at least 7 digits.",
-        email: "Enter a valid email address, or leave this empty.",
-        service: "Choose the service you need.",
-        message: "Describe your project in at least 10 characters.",
-      },
-      failed:
-        "Your request wasn't sent. Your details are still here: try again, or send them on WhatsApp.",
-      limited:
-        "Too many requests from this connection. Wait 10 minutes, or send your details on WhatsApp.",
-      failedCta: "Send these details on WhatsApp",
+    // PLACEHOLDER text, to be replaced by the owner.
+    about: {
+      title: "About Me",
+      imageAlt: "At work in the M-Aluminium office",
+      text: [
+        "M-Aluminium is my business, and every project gets my personal attention, from the first conversation to the final installation.",
+        "Windows, doors, a pergola or an idea of your own: send me a message with a few photos, and we'll plan it together.",
+      ],
     },
   },
   footer: { top: "Back to top", rights: "All rights reserved." },

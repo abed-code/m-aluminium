@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ServiceId } from "@/lib/quote-schema";
+import type { ServiceId } from "@/data/services";
 
 // Lucide no longer ships brand logos.
 export function WhatsAppIcon({ className }: { className?: string }) {

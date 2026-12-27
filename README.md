@@ -9,7 +9,7 @@ Single-page site built with Next.js, Tailwind CSS and Motion.
 
 ## Before launch
 
-1. **Quote form:** set the variables in `.env.example` in Vercel. Until then the form tells visitors the request wasn't sent and offers WhatsApp instead.
+1. **About text:** `contact.about` in `content/*.ts` is placeholder text in all three languages. The photo is `assets/about.jpg`.
 
 ## Where things are
 
