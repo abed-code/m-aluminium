@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
+import { site } from "./config/site";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: { formats: ["image/avif", "image/webp"] },
-  // English lives at the root, other languages at /ar and /he.
-  rewrites: async () => [{ source: "/", destination: "/en" }],
+  rewrites: async () => [{ source: "/", destination: `/${site.defaultLocale}` }],
   turbopack: {
     rules: {
       "*.css": {

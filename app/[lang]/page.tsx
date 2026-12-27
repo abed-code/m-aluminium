@@ -12,6 +12,7 @@ import {
   getContent,
   isEnabledLocale,
   localeNames,
+  localeShortNames,
   localePath,
   localize,
   type Locale,
@@ -31,7 +32,7 @@ function LocalBusinessData({ locale }: { locale: Locale }) {
     email: site.email,
     address: localize(site.address, locale),
     openingHours: site.openingHours,
-    sameAs: [site.instagram, site.facebook],
+    sameAs: [site.instagram],
   };
   return (
     <script
@@ -64,6 +65,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             ? site.locales.map((locale) => ({
                 locale,
                 name: localeNames[locale],
+                shortName: localeShortNames[locale],
                 href: localePath(locale),
                 current: locale === lang,
               }))

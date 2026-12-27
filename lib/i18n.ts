@@ -15,6 +15,11 @@ export const localeNames: Record<Locale, string> = {
   ar: "العربية",
   he: "עברית",
 };
+export const localeShortNames: Record<Locale, string> = {
+  en: "EN",
+  ar: "عر",
+  he: "עב",
+};
 
 export const isEnabledLocale = (value: string): value is Locale =>
   (site.locales as string[]).includes(value);
@@ -24,4 +29,4 @@ export const getDir = (locale: Locale) => (locale === "en" ? "ltr" : "rtl");
 export const localize = (text: Localized, locale: Locale) =>
   text[locale] ?? text.en;
 export const localePath = (locale: Locale) =>
-  locale === "en" ? "/" : `/${locale}`;
+  locale === site.defaultLocale ? "/" : `/${locale}`;

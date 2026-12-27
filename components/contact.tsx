@@ -3,23 +3,18 @@ import type { ReactNode } from "react";
 import { site, telHref, whatsappHref } from "@/config/site";
 import type { Content } from "@/content/en";
 import { localize, type Locale } from "@/lib/i18n";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
+import { InstagramIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./logo";
 import { Reveal } from "./motion";
 import { QuoteForm } from "./quote-form";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
-export function SocialLinks({ className }: { className: string }) {
+export function InstagramLink({ className }: { className: string }) {
   return (
-    <>
-      <a href={site.instagram} {...external} aria-label="Instagram" className={className}>
-        <InstagramIcon className="size-5" />
-      </a>
-      <a href={site.facebook} {...external} aria-label="Facebook" className={className}>
-        <FacebookIcon className="size-5" />
-      </a>
-    </>
+    <a href={site.instagram} {...external} aria-label="Instagram" className={className}>
+      <InstagramIcon className="size-5" />
+    </a>
   );
 }
 
@@ -98,9 +93,7 @@ export function Contact({
             <WhatsAppIcon className="size-6" />
             {contact.whatsappCta}
           </a>
-          <div className="mt-6 flex gap-2">
-            <SocialLinks className="grid size-12 place-items-center border border-charcoal/25 transition-colors hover:bg-charcoal hover:text-white" />
-          </div>
+          <InstagramLink className="mt-6 grid size-12 place-items-center border border-charcoal/25 transition-colors hover:bg-charcoal hover:text-white" />
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <QuoteForm

@@ -94,7 +94,7 @@ export function Lightbox({
           <video
             src={project.video}
             poster={project.image.src}
-            aria-label={project.alt}
+            aria-label={project.title}
             controls
             autoPlay
             muted
@@ -104,7 +104,7 @@ export function Lightbox({
         ) : (
           <Image
             src={project.image}
-            alt={project.alt}
+            alt={project.title}
             fill
             sizes="100vw"
             placeholder="blur"

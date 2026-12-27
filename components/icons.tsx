@@ -27,14 +27,6 @@ export function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-export function FacebookIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
-      <path d="M14 21v-7.5h2.6l.4-3.1H14V8.5c0-.9.3-1.5 1.6-1.5H17V4.2A20 20 0 0 0 14.7 4C12.4 4 10.8 5.4 10.8 8v2.4H8.2v3.1h2.6V21z" />
-    </svg>
-  );
-}
-
 // Drawn the way architects draw elevations: dashed lines show how a panel opens.
 const drawings: Record<ServiceId, ReactNode> = {
   windows: (

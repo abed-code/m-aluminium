@@ -2,7 +2,7 @@ import { ArrowUp } from "lucide-react";
 import { cacheLife } from "next/cache";
 import { site } from "@/config/site";
 import type { Content } from "@/content/en";
-import { SocialLinks } from "./contact";
+import { InstagramLink } from "./contact";
 import { Logo } from "./logo";
 
 async function currentYear() {
@@ -19,7 +19,7 @@ export async function Footer({ content }: { content: Content["footer"] }) {
       <div className="flex flex-wrap items-center justify-between gap-8">
         <Logo className="text-2xl" />
         <div className="flex gap-2">
-          <SocialLinks className={square} />
+          <InstagramLink className={square} />
           <a href="#home" aria-label={content.top} className={square}>
             <ArrowUp className="size-5" strokeWidth={1.5} aria-hidden />
           </a>

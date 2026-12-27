@@ -31,8 +31,8 @@ import fullHeightGlazing from "@/assets/projects/full-height-glazing.jpg";
 export type Project = {
   id: string;
   category: Exclude<Category, "all">;
+  /** Also read out by screen readers, so describe what the photo shows. */
   title: Localized;
-  alt: string;
   image: StaticImageData;
   video?: string;
 };
@@ -46,7 +46,6 @@ export const projects: Project[] = [
       ar: "جدار زجاجي منزلق، غرفة طعام",
       he: "קיר זכוכית הזזה, פינת אוכל",
     },
-    alt: "Dining room opening through tall black-framed sliding glass panels",
     image: slidingWallDining,
   },
   {
@@ -57,7 +56,6 @@ export const projects: Project[] = [
       ar: "نوافذ واجهة بإطار داكن",
       he: "חלונות חזית במסגרת כהה",
     },
-    alt: "Facade of dark-framed windows reflecting clouds",
     image: facadeWindows,
   },
   {
@@ -68,7 +66,6 @@ export const projects: Project[] = [
       ar: "مظلة حديقة بشرائح",
       he: "פרגולת רפפות בגינה",
     },
-    alt: "Freestanding charcoal louvred pergola over garden seating",
     image: louvredPergolaGarden,
   },
   {
@@ -79,7 +76,6 @@ export const projects: Project[] = [
       ar: "درابزين شرفة زجاجي",
       he: "מעקה זכוכית למרפסת",
     },
-    alt: "White balcony with a frameless glass railing against a blue sky",
     image: glassBalcony,
   },
   {
@@ -90,7 +86,6 @@ export const projects: Project[] = [
       ar: "مدخل بكسوة داكنة",
       he: "כניסה בחיפוי כהה",
     },
-    alt: "House entrance with dark metal cladding above stone steps",
     image: darkEntrance,
   },
   {
@@ -101,7 +96,6 @@ export const projects: Project[] = [
       ar: "زجاج كامل الارتفاع لقاعة مسبح",
       he: "זיגוג בגובה מלא באולם בריכה",
     },
-    alt: "Indoor pool facing a full-height wall of framed glass",
     image: poolHallGlazing,
     video: "/videos/pool-hall-glazing.mp4",
   },
@@ -113,7 +107,6 @@ export const projects: Project[] = [
       ar: "نوافذ عمودية عند الغسق",
       he: "חלונות אנכיים בשעת דמדומים",
     },
-    alt: "Modern house at dusk with tall vertical windows lit from inside",
     image: slotWindowsDusk,
   },
   {
@@ -124,7 +117,6 @@ export const projects: Project[] = [
       ar: "باب ونوافذ سوداء، منزل حجري",
       he: "דלת וחלונות שחורים, בית אבן",
     },
-    alt: "Stone house with a black front door between black-framed windows",
     image: stoneHouseDoor,
   },
   {
@@ -135,7 +127,6 @@ export const projects: Project[] = [
       ar: "مظلة تراس بيضاء",
       he: "פרגולה לבנה במרפסת",
     },
-    alt: "White flat-roof pergola over a paved terrace at sunset",
     image: whitePergolaTerrace,
   },
   {
@@ -146,7 +137,6 @@ export const projects: Project[] = [
       ar: "زجاج بجانب المسبح",
       he: "זיגוג לצד הבריכה",
     },
-    alt: "Tall glazed facade and glass fencing beside a pool",
     image: poolsideGlazing,
   },
   {
@@ -157,7 +147,6 @@ export const projects: Project[] = [
       ar: "درابزين زجاجي، فيلا بمسبح",
       he: "מעקה זכוכית, וילה עם בריכה",
     },
-    alt: "White villa with a glass-railed balcony above a pool",
     image: villaBalcony,
   },
   {
@@ -168,7 +157,6 @@ export const projects: Project[] = [
       ar: "تفصيل نافذة مفتوحة",
       he: "פרט חלון נפתח",
     },
-    alt: "Close view of framed windows standing open in warm light",
     image: openingWindows,
   },
   {
@@ -179,7 +167,6 @@ export const projects: Project[] = [
       ar: "مدخل تحت مظلة معدنية",
       he: "כניסה תחת גגון מתכת",
     },
-    alt: "Modern house with a dark front door under a metal canopy",
     image: canopyEntrance,
   },
   {
@@ -190,7 +177,6 @@ export const projects: Project[] = [
       ar: "درابزين درج خارجي",
       he: "מעקה למדרגות חוץ",
     },
-    alt: "Outdoor wooden stairs with a glass and metal railing",
     image: stairRailing,
   },
   {
@@ -201,7 +187,6 @@ export const projects: Project[] = [
       ar: "عمود المظلة وشرائحها",
       he: "עמוד ורפפות של פרגולה",
     },
-    alt: "Corner post and louvred roof of a charcoal pergola",
     image: pergolaPost,
   },
   {
@@ -212,7 +197,6 @@ export const projects: Project[] = [
       ar: "زجاج كامل الارتفاع لغرفة معيشة",
       he: "זיגוג בגובה מלא בסלון",
     },
-    alt: "Room with full-height framed glass looking onto a pool",
     image: fullHeightGlazing,
   },
 ];

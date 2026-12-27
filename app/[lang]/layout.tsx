@@ -12,18 +12,24 @@ import { getContent, getDir, isEnabledLocale, localePath } from "@/lib/i18n";
 import "../globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-// Downloaded only when a page actually uses these scripts.
+// Hebrew is the default language, so only its font and the logo's are preloaded.
+// Arabic and Hebrew skip the Arial fallback, which would otherwise catch Latin text.
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  preload: false,
+});
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600"],
   variable: "--font-arabic",
   preload: false,
+  adjustFontFallback: false,
 });
 const hebrew = Heebo({
   subsets: ["hebrew"],
   variable: "--font-hebrew",
-  preload: false,
+  adjustFontFallback: false,
 });
 
 export const generateStaticParams = () =>

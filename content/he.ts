@@ -1,6 +1,6 @@
 import type { Content } from "./en";
 
-// Draft translation: have a native speaker approve it before adding "he" to site.locales.
+// Draft translation: have a native speaker review it.
 export const he: Content = {
   meta: {
     title: "M-Aluminium | חלונות, דלתות ומערכות זכוכית מאלומיניום",
