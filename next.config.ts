@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: { formats: ["image/avif", "image/webp"] },
+  // English lives at the root, other languages at /ar and /he.
+  rewrites: async () => [{ source: "/", destination: "/en" }],
   turbopack: {
     rules: {
       "*.css": {

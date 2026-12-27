@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# M-Aluminium website
 
-## Getting Started
+Single-page site built with Next.js, Tailwind CSS and Motion.
 
-First, run the development server:
+    npm install
+    npm run dev     # http://localhost:3000
+    npm test
+    npm run build
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Before launch
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Business details:** replace the placeholders in `config/site.ts`, then set `detailsVerified: true`. This also publishes the LocalBusiness data for search engines.
+2. **Photos:** everything in `assets/` and `public/videos` is stock. Replace the portfolio in `data/projects.ts` and the service photos in `data/services.ts`.
+3. **Quote form:** set the variables in `.env.example` in Vercel. Until then the form tells visitors the request wasn't sent and offers WhatsApp instead.
+4. **Logo:** `components/logo.tsx` and `app/icon.svg` hold a placeholder mark.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To change | Edit |
+| --- | --- |
+| Phone, WhatsApp, address, social links, hero video | `config/site.ts` |
+| Portfolio | `data/projects.ts` |
+| Text | `content/en.ts`, `content/ar.ts`, `content/he.ts` |
+| Colours and type | `app/globals.css` |
 
-## Learn More
+## Languages
 
-To learn more about Next.js, take a look at the following resources:
+Arabic and Hebrew are translated in draft but switched off. Once a native speaker has approved the text, add `"ar"` and `"he"` to `locales` in `config/site.ts`. They appear at `/ar` and `/he` with a language switcher.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Stock credits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Photos are from Unsplash (Unsplash License). The pool hall clip is Mixkit 4641 (Mixkit Stock Video Free License).
