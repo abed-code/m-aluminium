@@ -87,7 +87,7 @@ export const en = {
       title: "About Me",
       imageAlt: "At work in the M-Aluminium office",
       text: [
-        "I’m Muad Khateeb, founder of M-Aluminium, with over 15 years of experience in the aluminium industry.",
+        "I’m Muaad Khateeb, founder of M-Aluminium, with over 15 years of experience in the aluminium industry.",
         "I specialize in high-quality aluminium work that combines precision, craftsmanship, and elegant design, with careful attention to every detail and solutions tailored to each home and every client’s individual needs.",
         "I am committed to using premium materials, delivering flawless finishes, and meeting deadlines to achieve results that exceed your expectations.",
         "Precision in Every Detail. Quality That Lasts.",
