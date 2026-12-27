@@ -7,10 +7,6 @@ Single-page site built with Next.js, Tailwind CSS and Motion.
     npm test
     npm run build
 
-## Before launch
-
-1. **About text:** `contact.about` in `content/*.ts` is placeholder text in all three languages. The photo is `assets/about.jpg`.
-
 ## Where things are
 
 | To change | Edit |
@@ -18,6 +14,7 @@ Single-page site built with Next.js, Tailwind CSS and Motion.
 | WhatsApp, location, hours, Instagram | `config/site.ts` |
 | Portfolio | `data/projects.ts` |
 | Logo | `components/logo-paths.ts`, `public/logo.svg`, `public/logo-white.svg`, `app/icon.svg` |
+| About photo | `assets/about.jpg` |
 | Text | `content/en.ts`, `content/ar.ts`, `content/he.ts` |
 | Colours and type | `app/globals.css` |
 
