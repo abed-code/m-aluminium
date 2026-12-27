@@ -28,6 +28,17 @@ export async function Footer({ content }: { content: Content["footer"] }) {
       <p className="mt-12 text-sm text-silver">
         © {await currentYear()} {site.name}. {content.rights}
       </p>
+      <p lang="en" dir="ltr" className="mt-8 text-center text-sm text-silver">
+        Designed by{" "}
+        <a
+          href="https://www.hadiab.com"
+          target="_blank"
+          rel="noopener"
+          className="inline-block py-1 text-white underline underline-offset-4 transition-colors hover:text-gold"
+        >
+          Abdalhadi
+        </a>
+      </p>
     </footer>
   );
 }
