@@ -25,8 +25,6 @@ export const ar: Content = {
     work: "استكشف أعمالنا",
     quote: "احصل على عرض سعر مجاني",
     scroll: "انتقل إلى أعمالنا",
-    pause: "أوقف فيديو الخلفية",
-    play: "شغّل فيديو الخلفية",
   },
   work: {
     title: "إتقان في كل تفصيل.",
@@ -41,7 +39,6 @@ export const ar: Content = {
       glass: "أنظمة زجاجية",
     },
     loadMore: "عرض المزيد",
-    playVideo: "شغّل الفيديو",
     viewImage: "اعرض الصورة",
     lightbox: "عارض المشاريع",
     close: "إغلاق",

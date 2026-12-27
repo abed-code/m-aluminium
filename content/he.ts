@@ -25,8 +25,6 @@ export const he: Content = {
     work: "לעבודות שלנו",
     quote: "הצעת מחיר בחינם",
     scroll: "גלילה לעבודות שלנו",
-    pause: "השהיית סרטון הרקע",
-    play: "הפעלת סרטון הרקע",
   },
   work: {
     title: "מלאכה מושלמת.",
@@ -41,7 +39,6 @@ export const he: Content = {
       glass: "מערכות זכוכית",
     },
     loadMore: "הצגת עוד",
-    playVideo: "הפעלת הסרטון",
     viewImage: "הצגת התמונה",
     lightbox: "תצוגת פרויקטים",
     close: "סגירה",

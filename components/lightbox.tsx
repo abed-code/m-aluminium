@@ -52,8 +52,6 @@ export function Lightbox({
         if (event.currentTarget.isConnected) onClose();
       }}
       onKeyDown={(event) => {
-        // Arrow keys on a video belong to its own controls.
-        if (event.target instanceof HTMLVideoElement) return;
         if (event.key === "ArrowLeft") stepTowards("left");
         if (event.key === "ArrowRight") stepTowards("right");
       }}
@@ -64,7 +62,7 @@ export function Lightbox({
           event.touches.length === 1 ? { x: clientX, y: clientY } : null;
       }}
       onTouchEnd={(event) => {
-        if (!touch.current || event.target instanceof HTMLVideoElement) return;
+        if (!touch.current) return;
         const dx = event.changedTouches[0].clientX - touch.current.x;
         const dy = event.changedTouches[0].clientY - touch.current.y;
         touch.current = null;
@@ -90,27 +88,14 @@ export function Lightbox({
         transition={{ duration: 0.45 }}
         className="relative min-h-0 grow"
       >
-        {project.video ? (
-          <video
-            src={project.video}
-            poster={project.image.src}
-            aria-label={project.title}
-            controls
-            autoPlay
-            muted
-            playsInline
-            className="absolute inset-0 size-full object-contain"
-          />
-        ) : (
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            sizes="100vw"
-            placeholder="blur"
-            className="object-contain"
-          />
-        )}
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          sizes="100vw"
+          placeholder="blur"
+          className="object-contain"
+        />
       </m.div>
       <div className="flex shrink-0 items-center justify-between gap-4 p-4 md:p-6">
         <p aria-live="polite">

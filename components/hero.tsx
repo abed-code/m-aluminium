@@ -1,8 +1,7 @@
 import Image from "next/image";
 import heroImage from "@/assets/hero.jpg";
-import { site } from "@/config/site";
 import type { Content } from "@/content/en";
-import { HeroParallax, HeroVideo } from "./hero-media";
+import { HeroParallax } from "./hero-media";
 import { StackedLogo } from "./logo";
 
 const enter = (seconds: number) => ({ animationDelay: `${seconds}s` });
@@ -24,9 +23,6 @@ export function Hero({ content }: { content: Content["hero"] }) {
           sizes="max(100vw, 150svh)"
           className="hero-zoom object-cover object-[68%_50%]"
         />
-        {site.heroVideo && (
-          <HeroVideo src={site.heroVideo} pause={content.pause} play={content.play} />
-        )}
       </HeroParallax>
       <div className="pointer-events-none absolute inset-0 bg-charcoal/25" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-charcoal/70 to-transparent" />

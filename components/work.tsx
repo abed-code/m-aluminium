@@ -1,6 +1,5 @@
 "use client";
 
-import { Play } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import type { Category, Content } from "@/content/en";
@@ -29,6 +28,9 @@ export function Work({
     category === "all"
       ? projects
       : projects.filter((project) => project.category === category);
+  const filters = (Object.keys(content.categories) as Category[]).filter(
+    (key) => key === "all" || projects.some((project) => project.category === key),
+  );
   const rows = galleryRows(matching.slice(0, limit), ratio);
 
   return (
@@ -47,7 +49,7 @@ export function Work({
           aria-label={content.filterLabel}
           className="mt-12 flex flex-wrap gap-x-8 gap-y-1 border-b border-charcoal/20 md:mt-20"
         >
-          {(Object.keys(content.categories) as Category[]).map((key) => (
+          {filters.map((key) => (
             <button
               key={key}
               type="button"
@@ -85,7 +87,7 @@ export function Work({
                     <button
                       type="button"
                       onClick={() => setOpenIndex(matching.indexOf(project))}
-                      aria-label={`${project.video ? content.playVideo : content.viewImage}: ${project.title}, ${content.categories[project.category]}`}
+                      aria-label={`${content.viewImage}: ${project.title}, ${content.categories[project.category]}`}
                       className={`group relative block w-full overflow-hidden bg-silver focus-visible:z-10 focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold md:aspect-[var(--r)] md:max-h-[92svh] ${
                         r > 1 ? "aspect-[var(--r)]" : "aspect-3/4"
                       }`}
@@ -102,11 +104,6 @@ export function Work({
                         }
                         className="object-cover transition-transform duration-1000 ease-glide group-hover:scale-105"
                       />
-                      {project.video && (
-                        <span className="absolute inset-0 m-auto grid size-16 place-items-center border border-white/80 bg-charcoal/45 text-white transition-colors group-hover:bg-gold group-hover:text-charcoal">
-                          <Play className="size-5 fill-current" strokeWidth={0} aria-hidden />
-                        </span>
-                      )}
                       {/* The caption slides up like a sill. Touch screens always show it. */}
                       <span className="absolute inset-x-0 bottom-0 flex flex-wrap items-baseline justify-between gap-x-6 bg-charcoal/88 px-4 py-3 text-start text-sm text-white transition-transform duration-500 ease-glide md:px-5 md:py-4 md:text-base [@media(hover:hover)]:translate-y-full [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-focus-visible:translate-y-0">
                         <span className="font-medium">{project.title}</span>

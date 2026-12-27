@@ -25,9 +25,6 @@ export const site = {
   /** The same hours in Schema.org format. */
   openingHours: ["Mo-Su"],
   instagram: "https://www.instagram.com/m.aluminum_/",
-
-  /** Optional muted background video, for example "/videos/hero.mp4". The photo stays as the fallback. */
-  heroVideo: undefined as string | undefined,
 };
 
 export const whatsappHref = (message: string) =>

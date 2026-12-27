@@ -1,13 +1,13 @@
 import type { StaticImageData } from "next/image";
-import custom from "@/assets/services/custom.jpg";
-import doors from "@/assets/services/doors.jpg";
-import pergolas from "@/assets/services/pergolas.jpg";
-import railings from "@/assets/services/railings.jpg";
+import custom from "@/assets/projects/arched-window.jpg";
+import doors from "@/assets/projects/frosted-glass-door.jpg";
+import pergolas from "@/assets/projects/lit-terrace-pergola.jpg";
+import railings from "@/assets/projects/sunset-balcony-glazing.jpg";
+import windows from "@/assets/projects/kitchen-window.jpg";
 import sliding from "@/assets/services/sliding.jpg";
-import windows from "@/assets/services/windows.jpg";
 import type { ServiceId } from "@/lib/quote-schema";
 
-// PLACEHOLDERS: stock photos. Titles and descriptions are in content/.
+// Titles and descriptions are in content/.
 export const serviceImages: Record<ServiceId, StaticImageData> = {
   windows,
   doors,

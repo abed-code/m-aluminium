@@ -22,8 +22,6 @@ export const en = {
     work: "Explore Our Work",
     quote: "Get a Free Quote",
     scroll: "Scroll to our work",
-    pause: "Pause background video",
-    play: "Play background video",
   },
   work: {
     title: "Crafted to Perfection.",
@@ -39,7 +37,6 @@ export const en = {
       glass: "Glass Systems",
     },
     loadMore: "Load More",
-    playVideo: "Play video",
     viewImage: "View image",
     lightbox: "Project viewer",
     close: "Close",
